@@ -47,3 +47,66 @@ function removerTarefa(id) {
   salvarTarefas();
   renderizarTarefas();
 }
+
+
+// Função 5: sincroniza a <ul> com o array atual de tarefas
+function renderizarTarefas() {
+  // 1. Limpa o conteúdo atual da lista
+  listaTarefas.innerHTML = "";
+
+  // 2. Exibe mensagem caso não existam tarefas
+  if (tarefas.length === 0) {
+    const avisoVazio = document.createElement("li");
+    avisoVazio.textContent = "Nenhuma tarefa cadastrada ainda.";
+    listaTarefas.appendChild(avisoVazio);
+    return;
+  }
+
+  // 3. Percorre o array e cria os elementos de cada item
+  tarefas.forEach((tarefa) => {
+    const item = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = tarefa.concluida;
+    checkbox.addEventListener("change", () => {
+      alternarTarefa(tarefa.id);
+    });
+
+    const spanTexto = document.createElement("span");
+    spanTexto.textContent = tarefa.texto;
+    if (tarefa.concluida) {
+      spanTexto.classList.add("concluida");
+    }
+
+    const botaoExcluir = document.createElement("button");
+    botaoExcluir.type = "button";
+    botaoExcluir.textContent = "Excluir";
+    botaoExcluir.addEventListener("click", () => {
+      removerTarefa(tarefa.id);
+    });
+
+    item.appendChild(checkbox);
+    item.appendChild(spanTexto);
+    item.appendChild(botaoExcluir);
+    listaTarefas.appendChild(item);
+  });
+}
+
+// Evento de envio do formulário
+form.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+
+  const textoDigitado = inputTexto.value.trim();
+  if (!textoDigitado) {
+    inputTexto.focus();
+    return;
+  }
+
+  adicionarTarefa(textoDigitado);
+  inputTexto.value = "";
+  inputTexto.focus();
+});
+
+// Renderiza as tarefas salvas ao carregar a página
+renderizarTarefas();
