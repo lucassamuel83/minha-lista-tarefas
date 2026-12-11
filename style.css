@@ -13,7 +13,7 @@ body {
   padding: 40px 16px;
 }
 
-.container {
+#container {
   width: 100%;
   max-width: 480px;
   background-color: #ffffff;
